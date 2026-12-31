@@ -1,0 +1,7 @@
+/* في حجر رسول الله: the picture is all canvas (steps.js); the words keep the top right, over the sky. */
+.steps .stage { background: #1c1826; }
+.steps .st-q1 .qt, .steps .st-q2 .qt { text-shadow: 0 1px 3px rgba(12, 9, 20, .85), 0 2px 22px rgba(12, 9, 20, .8); }
+.steps .kick, .steps .src { color: var(--gold-hi); text-shadow: 0 1px 3px rgba(12, 9, 20, .9), 0 0 14px rgba(12, 9, 20, .7); }
+/* with the English layer on, the words run down over the hills: a soft shade goes with them */
+html.en .steps .ov::before { content: ""; position: absolute; z-index: -1; inset: -12vh -8vw -7vh -9vw; pointer-events: none; background: radial-gradient(closest-side, rgba(16, 13, 30, .72), rgba(16, 13, 30, .55) 60%, rgba(16, 13, 30, 0)); }
+html.en .steps .ov .en { color: var(--paper); text-shadow: 0 1px 3px rgba(12, 9, 20, .95), 0 0 14px rgba(12, 9, 20, .8); opacity: 1; }

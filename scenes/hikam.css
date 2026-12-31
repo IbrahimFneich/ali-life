@@ -1,0 +1,20 @@
+/* hikam: the sayings leave the pulpit of Kufa. The cards' flight is in scenes/hikam.js (flight()); they lie on its canvas. */
+.scene.hikam .stage { background: #08070a; perspective: none; }
+.hikam-head { position: absolute; z-index: 2; inset: 57vh 4vw auto; margin: 0; text-align: center; display: grid; gap: .3rem; text-shadow: 0 2px 22px #000, 0 0 60px #000; }
+.hikam-head .kick { font-size: .95rem; margin: 0; }
+.hikam-head b { font: 700 clamp(2.4rem, 6vw, 5.4rem) / 1.4 var(--f-ruqaa); color: var(--gold-hi); }
+.hikam-fly { position: absolute; z-index: 1; inset: 0; }
+.hikam-c { position: absolute; left: 0; top: 0; width: min(34rem, 40vw); text-align: center; opacity: 0; will-change: transform; }
+.hikam-c p { margin: 0; font: 700 clamp(1.35rem, 1.1vw + 1rem, 2.1rem) / 1.65 var(--f-naskh); color: #f6eed9; text-wrap: balance; text-shadow: 0 1px 3px #000, 0 2px 18px #000; }
+.hikam-c > span { display: block; font: 500 1.1rem / 1.5 var(--f-ui); color: var(--gold-hi); text-shadow: 0 1px 6px #000; }
+@media (max-aspect-ratio: 4/5) {
+  .hikam-head { inset-block-start: 50vh; }
+  .hikam-c { width: 86vw; }
+}
+/* reduced motion: the hall and its heading as one still; the sayings themselves stand in the list below the scene */
+html:not(.fx-on) .scene.hikam { display: block; }
+html:not(.fx-on) .hikam-fly { display: none; }
+/* with the English layer on, each card carries a second text: both a size down, so neighbours still keep clear */
+html.en .hikam-c p { font-size: clamp(1.15rem, 1vw + .8rem, 1.7rem); line-height: 1.5; }
+html.en .hikam-c .en { text-align: center; margin-top: .15em; font-size: max(.56em, 12.5px); line-height: 1.35; opacity: .9; text-wrap: balance; text-shadow: 0 1px 4px #000; }
+html.en .hikam-c > span { font-size: .95rem; }

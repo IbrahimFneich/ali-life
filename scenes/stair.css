@@ -1,0 +1,24 @@
+/* stair: five lines of the first sermon, each standing on its own stone step. scenes/stair.js reads the lines'
+   boxes and builds the steps under them, so a position changed here moves its step too. */
+.stair .stage { background: #0a0f16; }
+.sr-k { position: absolute; z-index: 2; right: 6vw; top: 9vh; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.sr-q { position: absolute; z-index: 2; inset: 0; margin: 0; padding: 0; list-style: none; }
+.sr-q li { position: absolute; font: 700 clamp(1.25rem, 1.8vw + .6rem, 2.4rem) / 1.6 var(--f-naskh); color: var(--fg); white-space: nowrap; text-shadow: 0 0 3px rgba(5, 8, 12, .75), 0 2px 16px rgba(5, 8, 12, .85); }
+.sr-q li:nth-child(1) { right: 6vw; top: 74vh; }
+.sr-q li:nth-child(2) { right: 14vw; top: 61vh; }
+.sr-q li:nth-child(3) { right: 22vw; top: 48vh; }
+.sr-q li:nth-child(4) { right: 30vw; top: 35vh; }
+.sr-q li:nth-child(5) { right: 38vw; top: 22vh; color: var(--gold-hi); }
+@media (max-width: 640px) {
+  .sr-q li { white-space: normal; max-width: 80vw; font-size: 1.15rem; }
+  .sr-q li:nth-child(1) { right: 5vw; top: 78vh; }
+  .sr-q li:nth-child(2) { right: 9vw; top: 66vh; }
+  .sr-q li:nth-child(3) { right: 13vw; top: 54vh; }
+  .sr-q li:nth-child(4) { right: 17vw; top: 42vh; }
+  .sr-q li:nth-child(5) { right: 21vw; top: 26vh; }
+  .sr-q li:nth-child(n + 4) { max-width: 72vw; }
+}
+/* the English layer keeps close under its line, so the pair still fits on one step */
+html.en .stair .sr-q .en { margin-top: 0; font-size: max(.55em, .68rem); line-height: 1.35; opacity: .88; text-shadow: 0 1px 8px rgba(5, 8, 12, .9); }
+/* reduced motion: the stage stays one full frame, so every line still stands on its step */
+html:not(.fx-on) .stair .stage { display: block; height: 100vh; height: 100svh; min-height: 0; padding: 0; }

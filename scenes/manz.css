@@ -1,0 +1,14 @@
+/* حديث المنزلة: the table stands in the night sky over the edge of Medina; the land, the city and Ali are below it. */
+.manz .stage { background: #070b16; }
+.manz .mz-intro, .manz .mz { text-shadow: 0 1px 3px rgba(4, 6, 14, .95), 0 0 16px rgba(4, 6, 14, .85); }
+/* reduced motion: one still with every word on it, the table in the flow under the hadith */
+:root:not(.fx-on) .manz .mz { position: relative; inset: auto; margin: 0 auto; }
+:root:not(.fx-on) .manz .stage { padding-block: 9vh 26vh; }
+@media (max-width: 640px) {
+  /* closer rows, same letter sizes: the lower third of the phone is left to the picture */
+  .manz .mz { margin-block: 8.5vh auto; }
+  .manz .mz-h { margin-bottom: .5rem; }
+  .manz .mz-r { gap: 0 1rem; padding: .3rem 0; }
+  .manz .mz-r .ayah { line-height: 1.75; }
+  .manz .mz-t { line-height: 1.2; }
+}

@@ -1,0 +1,5 @@
+/* shrine: the salam stands in the calm sky above the dome */
+.shrine-salam { inset: 8vh 0 auto; max-width: min(92vw, 64rem); }
+.shrine-salam .salam-big { font-size: clamp(2.2rem, 5vw, 4.6rem); }
+.shrine-salam .cap { margin-inline: auto; color: #fff4d8; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+@media (min-width: 641px) { .shrine-salam { top: 5vh; } }
