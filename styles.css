@@ -156,24 +156,6 @@ html:not(.fx-on) .ov { position: relative; inset: auto; margin-inline: 4vw; }
 .op-t { margin: 0; font: 600 clamp(2.8rem, 8vw, 7rem) / 1.25 var(--f-kufi); color: var(--fg); text-wrap: balance; }
 
 /* ---------- 1 the Kaaba ---------- */
-.kaaba .stage { --lit: 0; }
-.kb-wrap { position: absolute; z-index: 1; left: 50%; bottom: 16vh; width: 0; height: 0; perspective: 1400px; perspective-origin: 50% -40vh; }
-.kb-tilt { position: absolute; transform-style: preserve-3d; transform: rotateX(-6deg); }
-.kb { --kw: min(34vmin, 62vw); --kd: min(29vmin, 54vw); --kh: min(38vmin, 68vw); position: absolute; width: var(--kw); height: var(--kh); left: calc(var(--kw) / -2); bottom: 0; transform-style: preserve-3d; transform: rotateY(-20deg); }
-.kf { position: absolute; overflow: hidden; background: repeating-linear-gradient(48deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 6px), #0b0b0a; backface-visibility: hidden; }
-.kf-front { width: var(--kw); height: var(--kh); transform: translateZ(calc(var(--kd) / 2)); filter: brightness(calc(.5 + var(--lit) * .9)); }
-.kf-back { width: var(--kw); height: var(--kh); transform: rotateY(180deg) translateZ(calc(var(--kd) / 2)); }
-.kf-right { width: var(--kd); height: var(--kh); left: calc((var(--kw) - var(--kd)) / 2); transform: rotateY(90deg) translateZ(calc(var(--kw) / 2)); filter: brightness(calc(.32 + var(--lit) * .55)); }
-.kf-left { width: var(--kd); height: var(--kh); left: calc((var(--kw) - var(--kd)) / 2); transform: rotateY(-90deg) translateZ(calc(var(--kw) / 2)); filter: brightness(calc(.4 + var(--lit) * .7)); }
-.kf-top { width: var(--kw); height: var(--kd); top: calc((var(--kh) - var(--kd)) / 2); transform: rotateX(90deg) translateZ(calc(var(--kh) / 2)); background: #1b1a17; filter: brightness(calc(.5 + var(--lit) * .8)); }
-.kb-belt { position: absolute; inset-inline: 0; top: 21%; height: 7.5%; border-block: 1px solid rgba(243, 217, 143, .7);
-  background: repeating-linear-gradient(90deg, rgba(201, 165, 78, .9) 0 3px, rgba(120, 92, 36, .8) 3px 4px, rgba(201, 165, 78, .9) 4px 7px, transparent 7px 11px), #2a2210; }
-.kb-door { position: absolute; left: 36%; width: 26%; bottom: 14%; height: 34%; border: 1px solid rgba(243, 217, 143, .8);
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 12%), linear-gradient(90deg, #8a6a2a, #e3c674 50%, #8a6a2a); }
-.kb-seam { position: absolute; left: 4%; top: 0; width: 24%; height: 100%; overflow: visible; }
-.kb-seam path { fill: none; stroke: #fff3cf; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-dasharray: 1; filter: drop-shadow(0 0 6px rgba(243, 217, 143, .9)); }
-.kb-light { position: absolute; left: -10%; top: 0; width: 60%; height: 100%; background: radial-gradient(ellipse 40% 55% at 30% 50%, rgba(255, 240, 200, .95), rgba(243, 217, 143, .35) 45%, transparent 75%); mix-blend-mode: screen; }
-.kb-orb { position: absolute; z-index: 3; left: 40%; top: 60%; width: 22vmin; height: 22vmin; margin: -11vmin 0 0 -11vmin; border-radius: 50%; background: radial-gradient(circle, #fffbe9 0 8%, rgba(243, 217, 143, .75) 22%, rgba(243, 217, 143, 0) 68%); }
 .kb-dn { margin: 0; font-family: var(--f-kufi); color: var(--gold-hi); display: flex; align-items: baseline; gap: .6rem; }
 .kb-dn span { font-size: 1.4rem; }
 .kb-dn b { font-size: clamp(4rem, 9vw, 7rem); line-height: 1; }
