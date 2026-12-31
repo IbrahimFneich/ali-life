@@ -1,5 +1,5 @@
 // Ali Life: the main session's scenes. Static builds first (they add data-fx before app.js collects layers),
-// then the canvas scenes: cover, kaaba, freed, rush, jamal.
+// then the canvas scenes: cover, freed, rush, jamal. The birth scene (S.kaaba) is in scenes/kaaba.js.
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; };
@@ -950,111 +950,6 @@ S.cover = {
   },
 };
 
-// Birth: the sky over the Kaaba. Night, the wall opens; three days pass as a time-lapse; the fourth dawn.
-// «ثم خرجت بعد الرابع وبيدها أمير المؤمنين»: the orb that comes out of the wall shows Fatima bint Asad with the newborn
-// in her arms, painted once into the orb's background: she is a faceless dark silhouette (not one of the five); he is
-// a white swaddled bundle, the face wrapped, a small gold disc behind his head in the colours of scenes/holy.js.
-function kbNewborn() {
-  const n = 512, o = document.createElement('canvas'); o.width = o.height = n;
-  const c = o.getContext('2d'), x = n / 2, y = n * .86, h = n * .66, hy = y - h * .9;
-  const halo = c.createRadialGradient(x, n * .5, 0, x, n * .5, n * .5);
-  halo.addColorStop(0, 'rgba(255,246,222,.85)'); halo.addColorStop(.3, 'rgba(243,217,143,.55)'); halo.addColorStop(.68, 'rgba(243,217,143,0)');
-  c.fillStyle = halo; c.fillRect(0, 0, n, n);
-  c.beginPath(); c.moveTo(x - h * .05, hy - h * .07); // her chador, from the head to the ground
-  c.quadraticCurveTo(x - h * .12, hy - h * .05, x - h * .13, hy + h * .1);
-  c.bezierCurveTo(x - h * .2, y - h * .45, x - h * .22, y - h * .15, x - h * .24, y);
-  c.quadraticCurveTo(x, y + h * .02, x + h * .24, y);
-  c.bezierCurveTo(x + h * .22, y - h * .15, x + h * .2, y - h * .45, x + h * .13, hy + h * .1);
-  c.quadraticCurveTo(x + h * .12, hy - h * .05, x + h * .05, hy - h * .07);
-  c.quadraticCurveTo(x, hy - h * .1, x - h * .05, hy - h * .07); c.closePath();
-  const q = c.createLinearGradient(x - h * .24, 0, x + h * .24, 0); q.addColorStop(0, '#120e14'); q.addColorStop(1, '#2c2129');
-  c.fillStyle = q; c.fill(); c.strokeStyle = 'rgba(255,224,170,.7)'; c.lineWidth = n * .006; c.stroke();
-  const bx = x + h * .01, by = y - h * .57, hx = bx + h * .13, hb = by - h * .045, R = h * .09; // the bundle, his head to the right
-  const dq = c.createRadialGradient(hx, hb, 0, hx, hb, R); dq.addColorStop(0, '#f8e6a8'); dq.addColorStop(.72, '#d9ad52'); dq.addColorStop(1, '#a87c2c');
-  c.beginPath(); c.arc(hx, hb, R, 0, TAU); c.fillStyle = dq; c.fill(); c.strokeStyle = '#fbe7ad'; c.lineWidth = R * .06; c.stroke();
-  c.strokeStyle = 'rgba(120,85,30,.45)'; c.lineWidth = R * .02; c.beginPath(); c.arc(hx, hb, R * .84, 0, TAU); c.stroke();
-  const wq = c.createLinearGradient(0, by - h * .06, 0, by + h * .06); wq.addColorStop(0, '#fbf6ea'); wq.addColorStop(1, '#d8cfbc'); c.fillStyle = wq;
-  c.beginPath(); c.ellipse(bx, by, h * .17, h * .06, -.28, 0, TAU); c.fill();
-  c.beginPath(); c.arc(hx, hb, h * .052, 0, TAU); c.fill(); // the wrapped head
-  c.strokeStyle = 'rgba(150,135,110,.5)'; c.lineWidth = n * .003; c.beginPath();
-  for (let k = -1; k <= 1; k++) { c.moveTo(bx - h * .05 + k * h * .045, by - h * .04); c.quadraticCurveTo(bx - h * .035 + k * h * .045, by, bx - h * .055 + k * h * .045, by + h * .04); }
-  c.stroke();
-  c.fillStyle = '#251b22'; c.beginPath(); c.ellipse(bx - h * .02, by + h * .045, h * .18, h * .035, -.2, 0, Math.PI); c.fill(); // her sleeves under him
-  return o.toDataURL();
-}
-S.kaaba = {
-  init(host, st) {
-    st.cv = host.querySelector('canvas');
-    st.day = host.querySelector('#kb-day');
-    st.seam = host.querySelector('.kb-seam');
-    st.orb = host.querySelector('.kb-orb');
-    if (st.orb) st.orb.style.background = `url(${kbNewborn()}) center / contain no-repeat`;
-    const r = rng(4);
-    st.stars = Array.from({ length: 320 }, () => [r(), r() * .7, r()]);
-    const ridge = (seed, base, amp) => { const q = rng(seed); let v = 0; return Array.from({ length: 41 }, (_, i) => { v += (q() - .5) * amp; v *= .8; return base + v + Math.sin(i * .45 + seed) * amp * .5; }); };
-    st.hills = [ridge(2, .6, .05), ridge(5, .64, .04), ridge(8, .69, .03)];
-  },
-  frame(p, t, host, st) {
-    const cv = st.cv;
-    fit(cv);
-    const c = ctxOf(cv), W = cv.width, H = cv.height;
-    // time of day: 0 midnight, .5 noon. Four days run over p .36–.70 («ثم خرجت بعد الرابع»); then the dawn after.
-    let tod, dayN = p >= .7 ? 4 : 1;
-    if (p < .36) tod = .08 + p * .1;
-    else if (p < .7) { const ph = seg(p, .36, .7) * 4; dayN = Math.min(4, Math.floor(ph) + 1); tod = (ph % 1 + .12) % 1; if (ph >= 4) tod = .12; }
-    else tod = mix(.12, .3, seg(p, .7, .95));
-    setText(st.day, arNum(dayN));
-    const sun = Math.sin((tod - .25) * TAU);            // -1 midnight … 1 noon
-    const lit = c01(sun * 1.1 + .25);
-    host.style.setProperty('--lit', lit.toFixed(3));
-    const skyTop = lit > .5 ? mixC('#3b4a6b', '#9fb2c4', (lit - .5) * 2) : mixC('#05070f', '#3b4a6b', lit * 2);
-    const skyBot = lit > .5 ? mixC('#c9875a', '#e6dcc3', (lit - .5) * 2) : mixC('#0b1020', '#c9875a', lit * 2);
-    const g = c.createLinearGradient(0, 0, 0, H * .7);
-    g.addColorStop(0, skyTop); g.addColorStop(1, skyBot);
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const sa = 1 - c01(lit * 1.6);
-    if (sa > 0) st.stars.forEach(([x, y, m]) => { c.fillStyle = rgba(PAL.paper, sa * (.25 + .6 * m) * (.8 + .2 * Math.sin(t * 2 + m * 9))); c.fillRect(x * W, y * H, 1.4 * m + .6, 1.4 * m + .6); });
-    // the sun and the moon on opposite sides of one arc
-    const ang = (tod - .25) * TAU;
-    const ax = W * .5, ay = H * .72, rx = W * .48, ry = H * .6;
-    const body = (a, col, rad, glow) => {
-      const x = ax + Math.cos(a) * rx, y = ay - Math.sin(a) * ry;
-      if (y > H * .72) return;
-      const gg = c.createRadialGradient(x, y, 0, x, y, rad * glow);
-      gg.addColorStop(0, col); gg.addColorStop(.2, rgba(PAL.goldHi, .25)); gg.addColorStop(1, rgba(PAL.goldHi, 0));
-      c.fillStyle = gg; c.fillRect(x - rad * glow, y - rad * glow, rad * glow * 2, rad * glow * 2);
-      c.fillStyle = col; c.beginPath(); c.arc(x, y, rad, 0, TAU); c.fill();
-    };
-    const m = Math.min(W, H);
-    body(ang, '#fff4d0', m * .028, 9);
-    body(ang + Math.PI, 'rgba(235,228,205,.9)', m * .02, 4);
-    // the hills of Mecca
-    st.hills.forEach((pts, i) => {
-      const shade = .5 + i * .2;
-      c.fillStyle = mixC(mixC('#050608', '#2a2318', lit * .9), '#0d0e0b', 1 - shade * .7);
-      c.beginPath(); c.moveTo(0, H);
-      pts.forEach((v, k) => c.lineTo((k / (pts.length - 1)) * W, v * H));
-      c.lineTo(W, H); c.closePath(); c.fill();
-    });
-    // the courtyard floor
-    const fg = c.createLinearGradient(0, H * .7, 0, H);
-    fg.addColorStop(0, mixC('#16140f', '#b9ad90', lit * .55)); fg.addColorStop(1, mixC('#0a0a08', '#8f8670', lit * .4));
-    c.fillStyle = fg; c.fillRect(0, H * .72, W, H * .28);
-    // light from inside the House while the wall is open
-    const open = Math.max(seg(p, .15, .22) * (1 - seg(p, .28, .36)), seg(p, .7, .78));
-    const cr = cv.getBoundingClientRect(), sr = st.seam.getBoundingClientRect();
-    const sx = (sr.left + sr.width * .45 - cr.left), sy = (sr.top + sr.height * .55 - cr.top);
-    st.orb.style.left = `${sx}px`; st.orb.style.top = `${sy}px`;
-    if (open > 0) {
-      const x = sx * (W / cv.clientWidth), y = sy * (H / cv.clientHeight);
-      const gg = c.createRadialGradient(x, y, 0, x, y, m * .7);
-      gg.addColorStop(0, rgba(PAL.goldHi, .8 * open)); gg.addColorStop(.25, rgba(PAL.goldHi, .25 * open)); gg.addColorStop(1, rgba(PAL.goldHi, 0));
-      c.globalCompositeOperation = 'lighter';
-      c.fillStyle = gg; c.fillRect(0, 0, W, H);
-      c.globalCompositeOperation = 'source-over';
-    }
-  },
-};
 function mixC(a, b, k) {
   const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
   const ch = (s) => Math.round(mix((pa >> s) & 255, (pb >> s) & 255, c01(k)));
