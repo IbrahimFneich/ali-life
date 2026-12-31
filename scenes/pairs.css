@@ -1,0 +1,13 @@
+/* المؤاخاة: the words over the court of the first mosque (scenes/pairs.js) */
+.pairs-vow { top: 8vh; bottom: auto; }
+.pairs-vow .qt { margin-inline: auto; }
+.pairs-vow .src { background: rgba(16, 14, 28, .5); }
+/* reduced motion: both texts show at once as panels; they stay in the sky, above the two */
+:root:not(.fx-on) .scene.pairs .stage { padding-top: 2.5vh; gap: .5rem; }
+:root:not(.fx-on) .scene.pairs .ov { padding-block: .6rem; }
+:root:not(.fx-on) .scene.pairs .cap { line-height: 1.7; }
+:root:not(.fx-on) .scene.pairs .qt { font-size: clamp(1.2rem, 1.6vw + .5rem, 2rem); line-height: 1.55; }
+/* English lines run lower, over the palms and the thatch: a quiet backing keeps them readable */
+html.en .pairs .cap .en { background: rgba(16, 14, 28, .55); box-shadow: 0 0 0 .35rem rgba(16, 14, 28, .55); border-radius: 2px; opacity: 1; }
+html.en .pairs-vow .src { background: rgba(16, 14, 28, .85); }
+html.en .pairs-vow .src .en { opacity: 1; }
